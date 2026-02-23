@@ -54,7 +54,7 @@ function App() {
     //   date: "2024-05-12",
     // },
   ]);
-  const [userName] = useLocalStorage("expense-tracker-user", "Munaf Hajir");
+  const [userName] = useLocalStorage("expense-tracker-user", "Ankit Choudhary");
 
   const [activeCategory, setActiveCategory] = useState("all");
   const [searchTerm, setSearchTerm] = useState("");
@@ -149,20 +149,56 @@ function App() {
     }
   };
 
-  const updateExpense = (updatedExpense) => {
-    setExpenses((prev) =>
-      prev.map((exp) => (exp.id === updatedExpense.id ? updatedExpense : exp)),
-    );
-    closeModal("editExpense");
+  const updateExpense = async (updatedExpense) => {
+    // setExpenses((prev) =>
+    //   prev.map((exp) => (exp.id === updatedExpense.id ? updatedExpense : exp)),
+    // );
+    // closeModal("editExpense");
+
+    try {
+      const res = await axios.put(
+        `http://localhost:3000/expense/${updatedExpense.id}`,
+        updatedExpense,
+      );
+
+      console.log("Update API Response:", res.data);
+
+      setExpenses((prev) =>
+        prev.map((exp) =>
+          exp.id === updatedExpense.id ? updatedExpense : exp,
+        ),
+      );
+
+      closeModal("editExpense");
+    } catch (error) {
+      console.log("Error updating expense:", error);
+    }
   };
 
-  const deleteExpense = () => {
-    if (selectedExpense) {
+  const deleteExpense = async () => {
+    if (!selectedExpense) return;
+
+    try {
+      const res = await axios.delete(
+        `http://localhost:3000/expense/${selectedExpense.id}`,
+      );
+
+      console.log("Delete API Response:", res.data);
+
       setExpenses((prev) =>
         prev.filter((exp) => exp.id !== selectedExpense.id),
       );
+
       closeModal("deleteConfirm");
+    } catch (error) {
+      console.log("Error deleting expense:", error);
     }
+    // if (selectedExpense) {
+    //   setExpenses((prev) =>
+    //     prev.filter((exp) => exp.id !== selectedExpense.id),
+    //   );
+    //   closeModal("deleteConfirm");
+    // }
   };
 
   const addBudget = (amount) => {

@@ -59,7 +59,7 @@ app.post("/addExpense", (req, res) => {
 });
 
 // localhost:3000/employee/21
-app.delete("/employee/:id", (req, res) => {
+app.delete("/expense/:id", (req, res) => {
   console.log(req.params.id);
 
   // DELETE FROM `ankit_expense_tracker` WHERE `ankit_expense_tracker`.`id` = 21
@@ -73,7 +73,7 @@ app.delete("/employee/:id", (req, res) => {
   res.send("record is deleted from db table");
 });
 
-app.put("/employee/:id", (req, res) => {
+app.put("/expense/:id", (req, res) => {
   const { name, amount, category, date } = req.body;
 
   //    UPDATE `ankit_expense_tracker` SET `name` = 'Expense on pizza ', `amount` = '500', `category` = 'groceries', `date` = `2024-01-15` WHERE `ankit_expense_tracker`.`id` = 1;
