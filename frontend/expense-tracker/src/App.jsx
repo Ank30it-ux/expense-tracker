@@ -18,41 +18,41 @@ function App() {
   const [budget, setBudget] = useLocalStorage("expense-tracker-budget", 20000);
 
   const [expenses, setExpenses] = useLocalStorage("expense-tracker-expenses", [
-    {
-      id: "1",
-      name: "Expense on pizza",
-      amount: 499,
-      category: "food",
-      date: "2024-01-15",
-    },
-    {
-      id: "2",
-      name: "Grocery shopping",
-      amount: 1200,
-      category: "groceries",
-      date: "2024-02-10",
-    },
-    {
-      id: "3",
-      name: "Metro card recharge",
-      amount: 500,
-      category: "travel",
-      date: "2024-03-05",
-    },
-    {
-      id: "4",
-      name: "Medicine",
-      amount: 350,
-      category: "health",
-      date: "2024-04-20",
-    },
-    {
-      id: "5",
-      name: "Restaurant dinner",
-      amount: 899,
-      category: "food",
-      date: "2024-05-12",
-    },
+    // {
+    //   id: "1",
+    //   name: "Expense on pizza",
+    //   amount: 499,
+    //   category: "food",
+    //   date: "2024-01-15",
+    // },
+    // {
+    //   id: "2",
+    //   name: "Grocery shopping",
+    //   amount: 1200,
+    //   category: "groceries",
+    //   date: "2024-02-10",
+    // },
+    // {
+    //   id: "3",
+    //   name: "Metro card recharge",
+    //   amount: 500,
+    //   category: "travel",
+    //   date: "2024-03-05",
+    // },
+    // {
+    //   id: "4",
+    //   name: "Medicine",
+    //   amount: 350,
+    //   category: "health",
+    //   date: "2024-04-20",
+    // },
+    // {
+    //   id: "5",
+    //   name: "Restaurant dinner",
+    //   amount: 899,
+    //   category: "food",
+    //   date: "2024-05-12",
+    // },
   ]);
   const [userName] = useLocalStorage("expense-tracker-user", "Munaf Hajir");
 
@@ -122,12 +122,31 @@ function App() {
     openModal("deleteConfirm");
   };
 
-  const addExpense = (newExpense) => {
-    setExpenses((prev) => [
-      ...prev,
-      { ...newExpense, id: crypto.randomUUID() },
-    ]);
-    closeModal("addExpense");
+  const addExpense = async (newExpense) => {
+    try {
+      const expenseWithId = {
+        ...newExpense,
+        id: Number(`${Date.now()}${Math.floor(Math.random() * 1000)}`),
+        // id: crypto.randomUUID(),
+      };
+      // setExpenses((prev) => [
+      //   ...prev,
+      //   { ...newExpense, id: crypto.randomUUID() },
+      // ]);
+      console.log("add expense===>>>", newExpense);
+      const res = await axios.post(
+        "http://localhost:3000/addExpense",
+        expenseWithId,
+      );
+
+      console.log("API Response :", res.data);
+
+      setExpenses((prev) => [...prev, expenseWithId]);
+
+      closeModal("addExpense");
+    } catch (error) {
+      console.log("Error Adding Expense", error);
+    }
   };
 
   const updateExpense = (updatedExpense) => {
